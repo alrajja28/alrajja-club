@@ -1,7 +1,7 @@
 # Maintenance mode
 
-Current status: disabled. The original application runs from src/bootstrap.tsx, with the database and authentication settings preserved.
+Enabled on both customer frontends. Original application code remains in src/bootstrap.tsx; customer data and authentication are preserved.
 
-To enable the maintenance screen, set MAINTENANCE_ENABLED=true in src/maintenance-config.ts, rebuild and publish. Maintenance styles load only when enabled.
+Reopen deliberately: set MAINTENANCE_ENABLED=false, remove maintenance-critical inline styles and the static maintenance content from index.html, restore a neutral loading shell, then rebuild and publish both frontends. Restore the public offline page and normal service worker activation behavior for the club app.
 
-To reopen, set the flag to false, remove any static maintenance shell and maintenance-critical styles from index.html, then rebuild and publish. The current index.html uses a neutral loading message.
+This is a visual maintenance gate, not encryption or a replacement for backend authorization. Existing older open clients may require one reload to receive the deployment.
