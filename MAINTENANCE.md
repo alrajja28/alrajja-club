@@ -1,7 +1,7 @@
 # Maintenance mode
 
-Enabled on both customer frontends. Original application code remains in src/bootstrap.tsx; customer data and authentication are preserved.
+Disabled. Customer and admin applications run normally from src/bootstrap.tsx. Database, authentication and all customer content are preserved.
 
-Reopen deliberately: set MAINTENANCE_ENABLED=false, remove maintenance-critical inline styles and the static maintenance content from index.html, restore a neutral loading shell, then rebuild and publish both frontends. Restore the public offline page and normal service worker activation behavior for the club app.
+To enable, set MAINTENANCE_ENABLED=true and add the maintenance static shell/critical styles to index.html, then build and publish both frontends.
 
-This is a visual maintenance gate, not encryption or a replacement for backend authorization. Existing older open clients may require one reload to receive the deployment.
+To reopen, set the flag false and restore the neutral loading shell. The club offline page and worker cache must also use the normal application version.

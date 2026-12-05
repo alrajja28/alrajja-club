@@ -1,5 +1,5 @@
 // Never cache authentication, APIs or private requests.
-const CACHE='alrajja-maintenance-v3';
+const CACHE='alrajja-offline-v4';
 async function cacheOptional(cache,url){
  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),8000);
  try{const response=await fetch(url,{signal:controller.signal,cache:'reload'});if(response.ok)await cache.put(url,response)}catch{}finally{clearTimeout(timer)}
